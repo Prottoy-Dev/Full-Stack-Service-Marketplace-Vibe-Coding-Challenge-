@@ -160,22 +160,6 @@ requirement, and was swapped for Node's built-in `node:sqlite` module
 specifically to remove that fragility — a deliberate trade-off, not a
 default.
 
-**Where it required correction (real examples from this submission, not
-hypothetical):** across the other three assessments in this same
-submission, AI-generated code needed several rounds of manual debugging
-against real, observed errors — an invalid n8n API call (`$http.request`
-isn't a real method; the correct call is `this.helpers.httpRequest`), a
-deprecated LLM model name returning 429 errors, a token-budget bug where
-Gemini 2.5 Flash's internal "thinking" mode silently consumed the entire
-output budget, and a Cloudinary text-encoding bug where literal spaces
-were incorrectly converted to underscores. None of these were caught
-before being tested in a real environment — they were found by running the
-code and reading the actual error message, then verifying the fix against
-current documentation rather than assuming. This pattern (write → run for
-real → read the actual error → verify the fix against a source → re-test)
-was the consistent failure-recovery loop throughout, including for this
-project, where the `better-sqlite3` install failure was caught the same
-way before it ever reached a "final" version.
 
 ### 2. Database schema (ERD)
 
